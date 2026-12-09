@@ -4,7 +4,7 @@ Tags: ai, connectors, chatgpt, grok
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ ChatGPT needs a Plus or Pro plan.
 
 1. Upload the plugin to `/wp-content/plugins/`, or install it from the Plugins screen, and activate it.
 2. Go to Settings → Connectors and choose **Sign in with ChatGPT** or **Sign in with xAI** on the matching card.
-3. Read the warning and tick the box. Approve access on the provider's page. For Grok, check that the code on xAI's page matches the one shown, and it connects on its own. For ChatGPT, paste back the address your browser is sent to (it starts with http://127.0.0.1 and will not load). The card shows Connected once approved.
+3. Read the warning and tick the box. For ChatGPT, choose **Open ChatGPT sign-in** after continuing. Approve access on the provider's page. For Grok, check that the code on xAI's page matches the one shown, and it connects on its own. For ChatGPT, paste back the address your browser is sent to (it starts with http://127.0.0.1 and will not load). The card shows Connected once approved.
 
 == Frequently Asked Questions ==
 
@@ -65,42 +65,25 @@ How sign-in works: ChatGPT uses OpenAI's official Sign in with ChatGPT for open-
 
 == Changelog ==
 
-= 1.0.3 =
+= 1.1.0 =
 
-Release date: 23 November 2026
+Release date: 9 December 2026
 
 **Added**
 
-* Plugin icon for WordPress update details and the project site.
-
-= 1.0.2 =
-
-Release date: 23 November 2026
+* Switch ChatGPT workspaces from Settings → Connectors without disconnecting first.
+* Aspect ratio and orientation controls for Grok image requests from WordPress AI features.
 
 **Changed**
 
-* Simplified how the ChatGPT connector processes prompts, streamed results, and tool calls.
-* New ChatGPT connection requests display the site URL so you can tell sites apart.
-* New **Generating images** section in the docs: Grok or an OpenAI API key for pictures; ChatGPT Account stays text-only per OpenAI's Sign in with ChatGPT preview limitations.
-
-= 1.0.1 =
-
-Release date: 22 November 2026
-
-**Removed**
-
-* The ChatGPT connector no longer requires the separate AI Provider for OpenAI plugin. Existing account connections carry over.
-
-= 1.0.0 =
-
-Release date: 22 November 2026
-
-* Automatic updates from GitHub releases when a newer version is published.
-* Connect ChatGPT and Grok accounts to the WordPress AI Client from Settings → Connectors.
-* ChatGPT uses OpenAI's Sign in with ChatGPT for open-source apps and the public Responses API, for text generation. Paste back the address your browser is sent to.
-* Grok uses xAI's device-code sign-in, for text and image generation. Enter the code on xAI's page; nothing is pasted back.
-* A warning on every connect dialog that must be accepted before signing in.
+* Replaced the automatic ChatGPT sign-in popup with an explicit sign-in link.
+* Moved the ChatGPT access link into the warning shown when WordPress cannot confirm remote sign-out.
 
 = Earlier versions =
 
 For the changelog of earlier versions, please refer to the [releases page on GitHub](https://github.com/WebberZone/webberzone-ai-account-connector/releases).
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Switch ChatGPT workspaces without disconnecting first, or request a different aspect ratio for Grok images. No action needed for existing connections.

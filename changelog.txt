@@ -2,10 +2,17 @@
 
 = 1.1.0 =
 
+Release date: 9 December 2026
+
 **Added**
 
-* Grok image generation supports aspect ratio and orientation requests from WordPress AI features.
 * Switch ChatGPT workspaces from Settings → Connectors without disconnecting first.
+* Aspect ratio and orientation controls for Grok image requests from WordPress AI features.
+
+**Changed**
+
+* Replaced the automatic ChatGPT sign-in popup with an explicit sign-in link.
+* Moved the ChatGPT access link into the warning shown when WordPress cannot confirm remote sign-out.
 
 = 1.0.3 =
 
@@ -34,6 +41,8 @@ Release date: 22 November 2026
 * The ChatGPT connector no longer requires the separate AI Provider for OpenAI plugin. Existing account connections carry over.
 
 = 1.0.0 =
+
+Release date: 22 November 2026
 
 **Added**
 
