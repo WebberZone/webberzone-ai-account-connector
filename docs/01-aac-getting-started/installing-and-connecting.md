@@ -72,6 +72,14 @@ Every connect dialog opens with a warning that you must accept before anything s
 
 The sign-in is valid for up to 15 minutes. The ChatGPT connector supports text generation only.
 
+## Switch ChatGPT workspace
+
+1. Open **Settings → Connectors** and choose **Switch workspace** on the ChatGPT Account card.
+2. On ChatGPT's sign-in screen, choose the workspace you want to use and allow plan usage if offered.
+3. Paste the redirect address back into WordPress and choose **Connect**. Cancelling or denying the new sign-in leaves the existing connection in place.
+
+A normal sign-in reuses the workspace previously registered for this site. **Switch workspace** starts a new registration, even if the workspace uses the same email address. Availability depends on the workspace and its permissions. If ChatGPT does not offer the workspace or does not grant plan usage, the plugin cannot enable it. This does not change the Grok connection.
+
 ## Connect Grok
 
 1. Make sure your xAI account has SuperGrok or X Premium.

@@ -82,7 +82,6 @@ abstract class Admin {
 	 * @since 1.0.0
 	 */
 	public static function ajax_start() {
-		$oauth  = static::OAUTH;
 		$config = static::CONFIG;
 		self::verify();
 		// The warning is also enforced here, so the acknowledgement cannot be skipped by calling the action directly.
@@ -90,10 +89,21 @@ abstract class Admin {
 			wp_send_json_error( __( 'Read and accept the warning before connecting.', 'webberzone-ai-account-connector' ) );
 		}
 		try {
-			wp_send_json_success( $oauth::start_sign_in() );
+			wp_send_json_success( static::start_sign_in() );
 		} catch ( \Exception $e ) {
 			wp_send_json_error( html_entity_decode( $e->getMessage(), ENT_QUOTES ) );
 		}
+	}
+
+	/**
+	 * Start the provider's sign-in after the AJAX request has been verified.
+	 *
+	 * @since 1.1.0
+	 * @return array Authorization URL and expiry timestamp.
+	 */
+	protected static function start_sign_in() {
+		$oauth = static::OAUTH;
+		return $oauth::start_sign_in();
 	}
 
 	/**

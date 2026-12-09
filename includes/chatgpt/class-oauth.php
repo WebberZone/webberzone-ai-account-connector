@@ -121,13 +121,15 @@ class OAuth extends OAuth_Client {
 	 * {@inheritDoc}
 	 *
 	 * @since 1.0.0
+	 * @since 1.1.0 Added the option to register for a different workspace.
 	 *
+	 * @param bool $switch_workspace Start a fresh registration without changing the current sign-in.
 	 * @return array Authorization URL, redirect URI and expiry timestamp.
 	 */
-	public static function start_sign_in() {
+	public static function start_sign_in( $switch_workspace = false ) {
 		return static::with_lock(
-			static function () {
-				$saved = get_option( self::CLIENT_OPTION );
+			static function () use ( $switch_workspace ) {
+				$saved = $switch_workspace ? array() : get_option( self::CLIENT_OPTION );
 				$saved = is_array( $saved ) && ! empty( $saved['client_id'] ) ? $saved : array();
 				if ( ! empty( $saved['pending'] ) ) {
 					// The previous attempt with this client never completed, so register afresh.

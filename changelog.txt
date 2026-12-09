@@ -5,6 +5,7 @@
 **Added**
 
 * Grok image generation supports aspect ratio and orientation requests from WordPress AI features.
+* Switch ChatGPT workspaces from Settings → Connectors without disconnecting first.
 
 = 1.0.3 =
 

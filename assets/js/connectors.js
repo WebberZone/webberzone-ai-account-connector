@@ -70,7 +70,7 @@ function registerAccount( config ) {
 		return window.open( 'about:blank', 'wzaiac-signin-' + config.prefix );
 	}
 
-	function SignInModal( { onClose, onConnected } ) {
+	function SignInModal( { onClose, onConnected, switchWorkspace } ) {
 		const popupRef = useRef( null );
 		const [ acknowledged, setAcknowledged ] = useState( 0 === warning.length );
 		const [ checked, setChecked ] = useState( false );
@@ -96,7 +96,7 @@ function registerAccount( config ) {
 			setUserCode( '' );
 			setBlocked( ! popupAtStart );
 
-			call( 'start', { acknowledged: '1' } )
+			call( 'start', switchWorkspace ? { acknowledged: '1', switch_workspace: '1' } : { acknowledged: '1' } )
 				.then( ( data ) => {
 					if ( ! active ) {
 						return;
@@ -125,7 +125,7 @@ function registerAccount( config ) {
 			return () => {
 				active = false;
 			};
-		}, [ acknowledged, attempt ] );
+		}, [ acknowledged, attempt, switchWorkspace ] );
 
 		useEffect( () => {
 			if ( ! userCode ) {
@@ -224,6 +224,7 @@ function registerAccount( config ) {
 						warning.map( ( paragraph, index ) => el( Text, { as: 'p', key: index }, paragraph ) )
 					)
 				),
+				switchWorkspace && el( Text, { as: 'p' }, s.switchWorkspaceHelp ),
 				config.expect && el( Text, { as: 'p' }, config.expect ),
 				el( CheckboxControl, {
 					label: s.acknowledge,
@@ -288,11 +289,11 @@ function registerAccount( config ) {
 			);
 		}
 
-		return el( Modal, { title: s.signIn, onRequestClose: close, size: 'medium' }, body );
+		return el( Modal, { title: switchWorkspace ? s.switchWorkspace : s.signIn, onRequestClose: close, size: 'medium' }, body );
 	}
 
 	function AccountConnector( { name, description, logo } ) {
-		const [ isOpen, setIsOpen ] = useState( false );
+		const [ signInMode, setSignInMode ] = useState( null );
 		const [ isBusy, setIsBusy ] = useState( false );
 		const [ error, setError ] = useState( null );
 		const connected = !! config.connected;
@@ -323,7 +324,9 @@ function registerAccount( config ) {
 						{ variant: 'tertiary', size: 'compact', isDestructive: true, isBusy, disabled: isBusy, onClick: disconnect },
 						s.disconnect
 				  )
-				: el( Button, { variant: 'secondary', size: 'compact', onClick: () => setIsOpen( true ) }, s.signIn )
+				: el( Button, { variant: 'secondary', size: 'compact', onClick: () => setSignInMode( 'signIn' ) }, s.signIn ),
+			s.switchWorkspace &&
+				el( Button, { variant: 'tertiary', size: 'compact', disabled: isBusy, onClick: () => setSignInMode( 'switchWorkspace' ) }, s.switchWorkspace )
 		);
 
 		return el(
@@ -332,9 +335,10 @@ function registerAccount( config ) {
 			connected && config.account ? el( Text, { variant: 'muted', size: 12 }, config.account ) : null,
 			config.manageUrl ? el( ExternalLink, { href: config.manageUrl }, s.manage ) : null,
 			error && el( Notice, { status: 'error', isDismissible: false }, error ),
-			isOpen &&
+			signInMode &&
 				el( SignInModal, {
-					onClose: () => setIsOpen( false ),
+					switchWorkspace: 'switchWorkspace' === signInMode,
+					onClose: () => setSignInMode( null ),
 					onConnected: () => window.location.reload(),
 				} )
 		);
