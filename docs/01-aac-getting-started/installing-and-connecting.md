@@ -17,7 +17,7 @@ The plugin is independent and is not affiliated with, endorsed by, or sponsored 
 ## Requirements
 
 - WordPress 7.0 or later and PHP 7.4 or later
-- **ChatGPT:** a ChatGPT Plus or Pro plan
+- **ChatGPT:** an account and workspace where OpenAI offers and grants ChatGPT plan usage for this connection. Business workspace permissions and usage limits also apply.
 - **Grok:** an xAI account with SuperGrok or X Premium
 
 ## Install the Plugin
@@ -56,6 +56,8 @@ Sign in with ChatGPT is for **text** through the Responses API. OpenAI's [Sign i
 | Images from OpenAI billing (DALL·E, GPT Image, etc.) | Install a provider that uses an **OpenAI API key**, such as [AI Provider for OpenAI](https://wordpress.org/plugins/ai-provider-for-openai/). That is separate from ChatGPT Account. |
 | ChatGPT plan text in WordPress | Connect **ChatGPT Account** only. Keep Grok or an API key provider for images on the same site if you need both. |
 
+From 1.1.0, Grok also honors supported aspect ratios and orientations when the WordPress feature making the image request provides them.
+
 You can connect ChatGPT and Grok together. Each provider has its own card on **Settings → Connectors**. Approve each account for the plugins that should use it.
 
 ## Before You Connect
@@ -65,20 +67,26 @@ Every connect dialog opens with a warning that you must accept before anything s
 ## Connect ChatGPT
 
 1. Go to **Settings → Connectors** and choose **Sign in with ChatGPT** on the ChatGPT Account card.
-2. Read the warning and the note about what to expect, then tick the box to continue. The note tells you that your browser may show "This site can't be reached" and that the address to copy starts with `http://127.0.0.1`. The dialog stays open with the paste field ready while you approve.
+2. Read the warning, check the box, and choose **Continue**. WordPress keeps the dialog and paste field open without launching a tab.
 3. Select **Open ChatGPT sign-in** to open the provider in a new tab. Sign in if asked, then approve access. Keep the WordPress tab open for the next step.
 4. Your browser then shows an error page ("This site can't be reached") at an address starting with `http://127.0.0.1:1455`. That is expected: OpenAI can only redirect to your own computer, and the address contains the sign-in for your site.
 5. Copy the full address from the browser's address bar, paste it into the dialog, and choose **Connect**. The card shows **Connected** with the account email.
 
-The sign-in is valid for up to 15 minutes. The ChatGPT connector supports text generation only.
+The sign-in is valid for up to 15 minutes. Paste the address only into the WordPress dialog that started the sign-in. Do not share it in a support message.
 
 ## Switch ChatGPT workspace
 
-1. Open **Settings → Connectors** and choose **Switch workspace** on the ChatGPT Account card.
-2. Read the warning and choose **Continue**, then select **Open ChatGPT sign-in**. Choose the workspace you want to use and allow plan usage if offered.
-3. Paste the redirect address back into WordPress and choose **Connect**. Cancelling or denying the new sign-in leaves the existing connection in place.
+Use **Switch workspace** in version 1.1.0 or later if this site has signed in before and you want to move from a personal workspace to ChatGPT Business, or to another workspace. A regular reconnect reuses the site's existing registration, even if both workspaces use the same email address. On a site that has never connected, use **Sign in with ChatGPT** instead.
 
-A normal sign-in reuses the workspace previously registered for this site. **Switch workspace** starts a new registration, even if the workspace uses the same email address. Availability depends on the workspace and its permissions. If ChatGPT does not offer the workspace or does not grant plan usage, the plugin cannot enable it. This does not change the Grok connection.
+1. Go to **Settings → Connectors** and choose **Switch workspace** on the ChatGPT Account card.
+2. Read the warning, check the box, and choose **Continue**, then **Open ChatGPT sign-in**.
+3. Select the intended workspace in ChatGPT when prompted. Allow the site to use your ChatGPT plan if OpenAI offers that option.
+4. Copy the full `http://127.0.0.1` address from the browser, paste it into the WordPress dialog, and choose **Connect**.
+5. Run a small text request from a WordPress feature using **ChatGPT Account** to check that generation works. The email shown on the card does not tell you which workspace was selected.
+
+Business administrators may need to allow plan use for the app. Workspace and account usage limits can still apply. If you cannot select the workspace or allow plan usage, check [OpenAI's Business workspace instructions](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites).
+
+WordPress keeps the previous connection if you cancel or decline the switch. Switching ChatGPT workspaces does not change the Grok connection.
 
 ## Connect Grok
 
@@ -96,7 +104,7 @@ If the WordPress AI plugin shows a connector approval notice, approve **ChatGPT 
 
 ## Disconnect
 
-Choose **Disconnect** on the provider's card. The plugin removes the stored sign-in from your site first, so WordPress stops using your plan, then asks the provider to revoke the session. For ChatGPT, the app registration can still appear in ChatGPT settings after a successful disconnect. If OpenAI does not confirm revocation, the warning includes a **Manage access in ChatGPT settings** link so you can remove access there.
+Choose **Disconnect** on the provider's card. The plugin removes the stored sign-in from your site first, so WordPress stops using your plan, then asks the provider to revoke the session. For ChatGPT, the app registration can still appear in ChatGPT settings after a successful disconnect. If OpenAI does not confirm revocation, the warning includes a **Manage access in ChatGPT settings** link. Follow it to remove access for this site. The link is not shown after an acknowledged revocation. See [OpenAI’s instructions for disconnecting an app or site](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites) for more detail.
 
 For Grok, disconnecting revokes the refresh token, so this site can no longer renew its sign-in. xAI may keep accepting the access token already issued until it expires, which is up to about six hours. To check or remove the access yourself, open **Connected apps** under the security settings of your xAI account at `accounts.x.ai/account#security`, where the entry is named "Grok Build".
 

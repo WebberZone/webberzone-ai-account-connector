@@ -9,19 +9,20 @@ Connect your ChatGPT and Grok accounts to the WordPress AI Client from **Setting
 ## Requirements
 
 - WordPress 7.0 or later, PHP 7.4 or later
-- ChatGPT: a ChatGPT Plus or Pro plan
+- ChatGPT: OpenAI must grant plan usage for the selected account and workspace. Business workspace permissions and limits apply.
 - Grok: an xAI account with SuperGrok or X Premium
 
 ## Installation
 
 1. Download `webberzone-ai-account-connector.zip` from [GitHub Releases](https://github.com/WebberZone/webberzone-ai-account-connector/releases), upload it under Plugins → Add New → Upload Plugin, and activate it. Published releases also appear as updates on the Plugins screen.
 2. Go to Settings → Connectors and choose **Sign in with ChatGPT** or **Sign in with xAI** on the matching card.
-3. Read the warning and tick the box. Approve access on the provider's page. For Grok, check that the code on xAI's page matches the one shown, and the dialog connects on its own. For ChatGPT, paste back the address your browser is sent to (it starts with `http://127.0.0.1` and will not load).
+3. Read the warning, check the box, and choose **Continue**. For Grok, check that the code on xAI's page matches the one shown, then approve access. The dialog connects on its own. For ChatGPT, choose **Open ChatGPT sign-in**, approve access, then paste back the address your browser is sent to (it starts with `http://127.0.0.1` and will not load).
 
 ## Features
 
 - Sign in from Settings → Connectors with a separate card and connection for each provider. The connect dialog opens with a warning you must accept
 - Tokens stored encrypted (key derived from your WordPress authentication salts) and refreshed automatically
+- Switch ChatGPT workspaces from the ChatGPT Account card without disconnecting first
 - Disconnect at any time; the plugin attempts to revoke the sign-in with the provider
 - Per-site connections on multisite
 

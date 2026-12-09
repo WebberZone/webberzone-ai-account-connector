@@ -65,7 +65,7 @@ permalink: /
     </li>
     <li>
       <h3>Sign in</h3>
-      <p>Go to <strong>Settings → Connectors</strong>, click <strong>Sign in with ChatGPT</strong> or <strong>Sign in with xAI</strong> on the matching card, and follow the prompts. For Grok, check the code on xAI's page matches the dialog and approve; it connects on its own. For ChatGPT, approve access, then paste the address your browser is sent to (it starts with <code>http://127.0.0.1</code> and will not load). If the AI plugin shows a connector approval notice, approve the account for the plugins that should use it.</p>
+      <p>Go to <strong>Settings → Connectors</strong>, click <strong>Sign in with ChatGPT</strong> or <strong>Sign in with xAI</strong> on the matching card, and follow the prompts. For Grok, check the code on xAI's page matches the dialog and approve; it connects on its own. For ChatGPT, choose <strong>Open ChatGPT sign-in</strong>, approve access, then paste the address your browser is sent to (it starts with <code>http://127.0.0.1</code> and will not load). If the AI plugin shows a connector approval notice, approve the account for the plugins that should use it.</p>
     </li>
   </ol>
 </div>
@@ -102,5 +102,5 @@ permalink: /
 <div class="home-section" style="padding-top:0;">
   <div class="eyebrow">Requirements</div>
   <h2 class="section-title" style="margin-bottom:8px;">What you need</h2>
-  <p style="color:var(--wz-warm-grey); max-width:64ch;">WordPress 7.0+, PHP 7.4+, and a ChatGPT Plus or Pro plan and/or an xAI account with SuperGrok or X Premium. ChatGPT needs only this connector plugin, not AI Provider for OpenAI (since 1.0.1). See the <a href="https://github.com/WebberZone/webberzone-ai-account-connector/releases" target="_blank">releases</a> page for the changelog.</p>
+  <p style="color:var(--wz-warm-grey); max-width:64ch;">WordPress 7.0+, PHP 7.4+, and an eligible ChatGPT account or workspace and/or an xAI account with SuperGrok or X Premium. For ChatGPT Business, workspace permissions and usage limits apply. ChatGPT needs only this connector plugin, not AI Provider for OpenAI (since 1.0.1). See the <a href="https://github.com/WebberZone/webberzone-ai-account-connector/releases" target="_blank">releases</a> page for the changelog.</p>
 </div>
