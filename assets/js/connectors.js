@@ -89,12 +89,12 @@ function registerAccount( config ) {
 				return undefined;
 			}
 			let active = true;
-			const popupAtStart = popupRef.current;
+			const popupAtStart = config.openManually ? null : popupRef.current;
 			setReady( false );
 			setError( null );
 			setCode( '' );
 			setUserCode( '' );
-			setBlocked( ! popupAtStart );
+			setBlocked( ! config.openManually && ! popupAtStart );
 
 			call( 'start', switchWorkspace ? { acknowledged: '1', switch_workspace: '1' } : { acknowledged: '1' } )
 				.then( ( data ) => {
@@ -108,7 +108,7 @@ function registerAccount( config ) {
 					if ( popupAtStart && ! popupAtStart.closed ) {
 						popupAtStart.location.href = data.authorize_url;
 						setBlocked( false );
-					} else {
+					} else if ( ! config.openManually ) {
 						setBlocked( true );
 					}
 				} )
@@ -183,13 +183,17 @@ function registerAccount( config ) {
 		};
 
 		const proceed = () => {
-			// Opened here, from the click, so the browser does not treat the sign-in page as a blocked pop-up.
-			popupRef.current = openConsentWindow();
+			if ( ! config.openManually ) {
+				// Keep the device-code provider's pop-up tied to the click.
+				popupRef.current = openConsentWindow();
+			}
 			setAcknowledged( true );
 		};
 
 		const retry = () => {
-			popupRef.current = openConsentWindow();
+			if ( ! config.openManually ) {
+				popupRef.current = openConsentWindow();
+			}
 			setAttempt( attempt + 1 );
 		};
 
@@ -240,7 +244,7 @@ function registerAccount( config ) {
 				)
 			);
 		} else if ( ! ready && ! error ) {
-			body = el( HStack, { justify: 'flex-start' }, el( Spinner ), el( Text, null, s.opening ) );
+			body = el( HStack, { justify: 'flex-start' }, el( Spinner ), el( Text, null, config.openManually ? s.preparingSignIn : s.opening ) );
 		} else {
 			body = el(
 				'form',

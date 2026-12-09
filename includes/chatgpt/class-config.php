@@ -75,7 +75,7 @@ class Config {
 	 * @return string
 	 */
 	public static function browser_step() {
-		return __( '1. Approve access on <a>the ChatGPT sign-in page</a>. Sign in with your ChatGPT account if asked.', 'webberzone-ai-account-connector' );
+		return __( '1. <a>Open ChatGPT sign-in</a> in a new tab, then approve access. Leave this WordPress tab open.', 'webberzone-ai-account-connector' );
 	}
 
 	/**

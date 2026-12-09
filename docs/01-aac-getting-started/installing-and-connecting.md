@@ -66,7 +66,7 @@ Every connect dialog opens with a warning that you must accept before anything s
 
 1. Go to **Settings → Connectors** and choose **Sign in with ChatGPT** on the ChatGPT Account card.
 2. Read the warning and the note about what to expect, then tick the box to continue. The note tells you that your browser may show "This site can't be reached" and that the address to copy starts with `http://127.0.0.1`. The dialog stays open with the paste field ready while you approve.
-3. Approve access on the ChatGPT sign-in page that opens, and sign in if asked.
+3. Select **Open ChatGPT sign-in** to open the provider in a new tab. Sign in if asked, then approve access. Keep the WordPress tab open for the next step.
 4. Your browser then shows an error page ("This site can't be reached") at an address starting with `http://127.0.0.1:1455`. That is expected: OpenAI can only redirect to your own computer, and the address contains the sign-in for your site.
 5. Copy the full address from the browser's address bar, paste it into the dialog, and choose **Connect**. The card shows **Connected** with the account email.
 
@@ -75,7 +75,7 @@ The sign-in is valid for up to 15 minutes. The ChatGPT connector supports text g
 ## Switch ChatGPT workspace
 
 1. Open **Settings → Connectors** and choose **Switch workspace** on the ChatGPT Account card.
-2. On ChatGPT's sign-in screen, choose the workspace you want to use and allow plan usage if offered.
+2. Read the warning and choose **Continue**, then select **Open ChatGPT sign-in**. Choose the workspace you want to use and allow plan usage if offered.
 3. Paste the redirect address back into WordPress and choose **Connect**. Cancelling or denying the new sign-in leaves the existing connection in place.
 
 A normal sign-in reuses the workspace previously registered for this site. **Switch workspace** starts a new registration, even if the workspace uses the same email address. Availability depends on the workspace and its permissions. If ChatGPT does not offer the workspace or does not grant plan usage, the plugin cannot enable it. This does not change the Grok connection.
