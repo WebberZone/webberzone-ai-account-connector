@@ -32,6 +32,8 @@ class Connectors extends \WebberZone\AI_Account_Connector\Connectors {
 			$data['strings']['switchWorkspace']     = __( 'Switch workspace', 'webberzone-ai-account-connector' );
 			$data['strings']['switchWorkspaceHelp'] = __( 'Choose the workspace you want to use on the ChatGPT sign-in page and allow plan usage if it is available. Your current connection stays in place until the new sign-in succeeds.', 'webberzone-ai-account-connector' );
 		}
+		// Keep the direct link in the failed-revocation notice, not on the card.
+		unset( $data['manageUrl'] );
 		return $data;
 	}
 }
